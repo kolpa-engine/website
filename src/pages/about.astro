@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const title = 'About FireWave Interactive';
+const description =
+  'FireWave Interactive is the team behind Kolpa Engine. The studio builds games, tools, and Minecraft add-ons.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="about-hero">
+    <div class="container">
+      <h1 class="about-title fade-up">About FireWave Interactive</h1>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container about-list">
+      <article class="about-block">
+        <h2 class="about-block__title"><Icon name="code" />Background</h2>
+        <p class="about-block__body">
+          Gabriel Aplok is a developer and the founder of FireWave Interactive. He started programming to
+          understand how game engines work under the hood. Since 2018, he has worked on low-level
+          programming and graphics. He also builds back-end APIs for online services.
+        </p>
+      </article>
+      <article class="about-block">
+        <h2 class="about-block__title"><Icon name="gamepad" />What we do</h2>
+        <p class="about-block__body">
+          FireWave Interactive builds games, tools, and Minecraft add-ons. Performance and mechanics come
+          first. Kolpa Engine is the studio's 3D engine for desktop games, with a focus on large streaming
+          worlds.
+        </p>
+      </article>
+      <article class="about-block">
+        <h2 class="about-block__title"><Icon name="heart" />Vision</h2>
+        <p class="about-block__body">
+          The studio builds independent games that run well and are fun to play.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <h2 class="section-title">Get in touch</h2>
+      <div class="contact-body">
+        <p class="contact-lede">
+          For general inquiries, send an email. For support and updates, join the Discord.
+        </p>
+        <div class="button-row">
+          <a href={`mailto:${site.email}`} class="btn btn-primary btn-lg contact-link">
+            {site.email}
+          </a>
+          <a
+            href={site.discordUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary btn-lg"
+          >
+            <Icon name="discord" /> Join the Discord
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

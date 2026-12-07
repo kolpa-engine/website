@@ -1,0 +1,19 @@
+---
+import posterSource from '../assets/media/website_poster.jpg';
+import { getImage } from 'astro:assets';
+
+const poster = await getImage({ src: posterSource, width: 1280, format: 'webp', quality: 72 });
+---
+
+<video
+  poster={poster.src}
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="metadata"
+  aria-label="Kolpa Engine showcase footage"
+>
+  <source media="(max-width: 767.98px)" src="/media/website_hero_720.mp4" type="video/mp4" />
+  <source src="/media/website_hero.mp4" type="video/mp4" />
+</video>

@@ -1,0 +1,91 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { resources, socials } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div id="footer-brand" class="footer-brand">
+        <Brand size="footer" variant="company" />
+        <div class="footer-meta">
+          <p>© Gabriel Aplok 2026 - present</p>
+          <p class="footer-credit">
+            <span>Designed &amp; built by</span>
+            <a href="https://github.com/gabriel-aplok" target="_blank" rel="noopener noreferrer">
+              <Icon name="github" /> Gabriel Aplok
+            </a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-columns">
+        <div class="footer-column">
+          <h2 class="footer-heading">Resources</h2>
+          <ul class="footer-links">
+            {
+              resources.map((item) => (
+                <li>
+                  <a class="footer-link" href={item.href} target="_blank" rel="noopener noreferrer">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2 class="footer-heading">Follow</h2>
+          <ul class="footer-links">
+            {
+              socials.map((item) => (
+                <li>
+                  <a
+                    class="footer-link"
+                    href={item.href}
+                    target="_blank"
+                    rel={item.rel ?? 'noopener noreferrer'}
+                  >
+                    <Icon name={item.icon} /> {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const HEADER_HEIGHT = 64;
+
+  const headerLink = document.querySelector<HTMLElement>('[data-site-header] [data-brand-link]');
+  const footerBrand = document.getElementById('footer-brand');
+  if (headerLink && footerBrand) {
+    let hidden = false;
+    let scheduled = 0;
+    const update = () => {
+      scheduled = 0;
+      const box = footerBrand.getBoundingClientRect();
+      const next = box.top < HEADER_HEIGHT && box.bottom > 0;
+      if (next === hidden) return;
+      hidden = next;
+      headerLink.classList.toggle('is-hidden', next);
+      if (next) {
+        headerLink.setAttribute('tabindex', '-1');
+        headerLink.setAttribute('aria-hidden', 'true');
+      } else {
+        headerLink.removeAttribute('tabindex');
+        headerLink.removeAttribute('aria-hidden');
+      }
+    };
+    const schedule = () => {
+      if (!scheduled) scheduled = requestAnimationFrame(update);
+    };
+    document.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  }
+</script>

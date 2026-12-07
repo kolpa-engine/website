@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroVideo from '../components/HeroVideo.astro';
+import MediaGallery from '../components/MediaGallery.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import demo1 from '../assets/media/ground_truth_demo_1.jpg';
+import demo2 from '../assets/media/ground_truth_demo_2.jpg';
+import demo3 from '../assets/media/ground_truth_demo_3.jpg';
+import editorGroundTruth from '../assets/media/editor_ground_truth.jpg';
+import editorWorld from '../assets/media/editor_world.jpg';
+import editorAnimations from '../assets/media/editor_animations.jpg';
+
+const demoGallery = [
+  { src: demo1, alt: 'Ground Truth demo screenshot 1' },
+  { src: demo2, alt: 'Ground Truth demo screenshot 2' },
+  { src: demo3, alt: 'Ground Truth demo screenshot 3' },
+];
+
+const editorGallery = [
+  { src: editorGroundTruth, alt: 'Kolpa editor: particle system editing the Ground Truth cave light halo' },
+  { src: editorWorld, alt: 'Kolpa editor: the Ground Truth arrival world with terrain, water and rock prefabs' },
+  { src: editorAnimations, alt: 'Kolpa editor: World Inspector with a rigged mannequin and animation clips' },
+];
+
+const tools = [
+  {
+    icon: 'render',
+    title: 'Modern Rendering Pipeline',
+    body: 'Deferred rendering with temporal anti-aliasing, volumetric fog, image-based lighting, screen-space indirect bounce, ground truth ambient occlusion, and screen-space reflections. Quality tiers scale from laptops to high-end GPUs.',
+  },
+  {
+    icon: 'lighting',
+    title: 'Physically Based Lighting & Materials',
+    body: 'Materials for realistic environments, with water caustics, refracting glass, parallax mapping, foliage moved by a GPU wind field, particles, and lights that cast shadows. Rough surfaces use Oren-Nayar shading, which softens light at grazing angles.',
+  },
+  {
+    icon: 'layers',
+    title: 'Streaming Worlds',
+    body: 'World chunks stream in as players move. Large maps stay playable without loading everything at once.',
+  },
+  {
+    icon: 'assets',
+    title: 'Asset Streaming',
+    body: 'A single streaming system loads models, textures, and other assets on demand. Players enter the world without a full project preload.',
+  },
+  {
+    icon: 'users',
+    title: 'Performance at Any Scale',
+    body: 'Frame time and memory use matter. The engine stays stable as worlds and player counts grow.',
+  },
+  {
+    icon: 'editor',
+    title: 'Unified Editor Architecture',
+    body: 'Build your world in the same binary that runs it. Hierarchy, gizmos, prefabs, terrain sculpting, a material editor, and hot reload for assets and C# code. The editor tracks content errors.',
+  },
+  {
+    icon: 'code',
+    title: 'C# on .NET 10',
+    body: 'The game loop runs on .NET 10, with direct C# bindings to physics, animation, audio, input, and in-game UI. Hot Reload applies code edits while the game runs. Some code or asset changes still need a restart. Menus, map transitions, player mechanics, and game flow all live in the same C# codebase.',
+  },
+  {
+    icon: 'audio',
+    title: 'Spatialized Audio System',
+    body: 'Layered soundscapes, crossfading priority zones, dynamic reverb, and a dedicated music bus with pause, fade, and a brickwall limiter on the final master mix. The audio system stays simple and self-contained, like the rest of the engine. No external APIs, plugins, or extra audio middleware.',
+  },
+  {
+    icon: 'gamepad',
+    title: 'Core Gameplay Stack',
+    body: 'Jolt physics, constraints, capsule character controllers, skeletal animation with bone attachments, and Node Graph pathfinding are all built in. One project targets both Windows and Linux.',
+  },
+] as const;
+
+const principles = [
+  { title: 'Zero Friction', body: 'Starts in a blink. No splash screens, no compile stalls, no waiting.' },
+  {
+    title: 'Laser-Focused Scope',
+    body: 'Built for handcrafted 3D PC games. Large maps are part of the base design, not bolt-ons. Not for everyone, and not pretending to be.',
+  },
+  {
+    title: 'Code-Oriented & AI-Ready',
+    body: 'A full visual editor backed by plain-text formats. Keep your worlds, shaders, materials, and C# code in version control, review diffs, and edit them by hand. You can also connect your AI IDE through the built-in MCP server.',
+  },
+  { title: 'No Lock-In', body: 'You own the whole project. Nothing sits behind a proprietary format.' },
+  {
+    title: 'Lean by Design',
+    body: 'A smaller engine means a shorter learning curve and less menu-diving.',
+  },
+  {
+    title: 'Performance First',
+    body: 'Frame time and memory use drive design decisions, not feature checklists. Large worlds and high player counts stay in scope.',
+  },
+] as const;
+---
+
+<BaseLayout title={site.title} description={site.description}>
+  <section class="hero">
+    <div class="hero__video" aria-hidden="true">
+      <HeroVideo />
+    </div>
+    <div class="container">
+      <div class="hero__copy fade-up">
+        <h1 class="hero__title">Kolpa Engine</h1>
+        <p class="hero__lede">
+          Kolpa is a game engine for solo devs and small indie teams making 3D desktop games. Large
+          streaming worlds and high player counts are built in. It skips general-purpose engine bloat,
+          so you get high-end visuals, a simple editor, C# on .NET 10, and fast iteration. Small by
+          design. No plugin maze, no hidden systems, no locked formats.
+        </p>
+        <div class="button-row">
+          <span class="soon soon--lg">Coming Soon</span>
+          <a
+            href={site.docsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary btn-lg"
+          >
+            Documentation
+          </a>
+        </div>
+        <p class="hero__note">
+          Platforms, license, and what's included. Check the{' '}
+          <a href={site.docsFaqUrl} target="_blank" rel="noopener noreferrer">FAQ</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase-strip" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Ground Truth (Demo)</h2>
+        <p class="section-lede">
+          A short, atmospheric first-person walk-sim that shows what Kolpa Engine can do. It is a
+          self-contained technical demo, not a full game. There is no progression or ending, but the
+          world has a story you can find as you explore.
+        </p>
+      </div>
+      <div class="section-actions">
+        <span class="soon">Coming Soon</span>
+      </div>
+      <MediaGallery items={demoGallery} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">A complete toolset without the bloat</h2>
+        <p class="section-lede">
+          Built for solo creators and small indie teams making 3D PC games, including large maps. The
+          toolset stays lean, and one visual editor covers the whole project.
+        </p>
+      </div>
+      <div class="feature-grid">
+        {
+          tools.map((tool) => (
+            <article class="feature">
+              <Icon name={tool.icon} class="feature__icon" />
+              <h3 class="feature__title">{tool.title}</h3>
+              <p class="feature__body">{tool.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="gallery-block">
+        <MediaGallery items={editorGallery} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Why Kolpa exists</h2>
+        <p class="section-lede">
+          Big general-purpose engines compete on feature lists. Kolpa competes on what gets out of your
+          way.
+        </p>
+      </div>
+      <div class="principle-grid">
+        {
+          principles.map((principle) => (
+            <article class="principle">
+              <h3 class="principle__title">{principle.title}</h3>
+              <p class="principle__body">{principle.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta-row">
+        <span class="soon soon--lg">Coming Soon</span>
+        <a href={site.discordUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+          Join the Community
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

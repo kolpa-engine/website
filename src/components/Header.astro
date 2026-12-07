@@ -1,0 +1,105 @@
+---
+import Brand from './Brand.astro';
+import { navItems } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, '')));
+---
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <div class="site-header__left">
+      <Brand />
+      <nav class="site-nav" aria-label="Main">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class="site-nav__link"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+    <div class="site-header__actions">
+      <span class="soon header-cta">Coming Soon</span>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-panel"
+        aria-label="Menu"
+        data-nav-toggle
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+  <div id="nav-panel" class="mobile-nav" hidden data-nav-panel>
+    <nav class="container mobile-nav__inner" aria-label="Mobile">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class="mobile-nav__link"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <span class="soon soon--block">Coming Soon</span>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const SCROLL_THRESHOLD = 8;
+
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-nav-panel]');
+
+  if (toggle && panel) {
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    panel.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) {
+    let scrolled = false;
+    let scheduled = 0;
+    const update = () => {
+      scheduled = 0;
+      const next = window.scrollY > SCROLL_THRESHOLD;
+      if (next === scrolled) return;
+      scrolled = next;
+      header.classList.toggle('is-scrolled', next);
+    };
+    document.addEventListener(
+      'scroll',
+      () => {
+        if (!scheduled) scheduled = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>

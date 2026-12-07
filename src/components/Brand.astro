@@ -1,0 +1,33 @@
+---
+interface Props {
+  size?: 'header' | 'footer';
+  variant?: 'engine' | 'company';
+}
+
+const { size = 'header', variant = 'engine' } = Astro.props;
+const footer = size === 'footer';
+const company = variant === 'company';
+const logoSrc = company ? '/firewave-logo.png' : '/kolpa-engine.png';
+const label = company ? 'FireWave Interactive' : 'Kolpa Engine';
+---
+
+<a
+  href="/"
+  class:list={['brand', footer && 'brand--footer']}
+  aria-label={`${label} home`}
+  data-brand-link
+>
+  <img
+    src={logoSrc}
+    alt=""
+    class="brand__logo"
+    width={footer ? 40 : 32}
+    height={footer ? 40 : 32}
+    loading={footer ? 'lazy' : 'eager'}
+    decoding="async"
+  />
+  <span class="brand__text">
+    <span class="brand__name">{company ? 'FireWave' : 'Kolpa'}</span>
+    <span class="brand__suffix">{company ? 'Interactive' : 'Engine'}</span>
+  </span>
+</a>
