@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getImage } from 'astro:assets';
+import posterSource from '../assets/media/website_poster.jpg';
 import HeroVideo from '../components/HeroVideo.astro';
 import MediaGallery from '../components/MediaGallery.astro';
 import Icon from '../components/Icon.astro';
@@ -10,6 +12,17 @@ import demo3 from '../assets/media/ground_truth_demo_3.jpg';
 import editorGroundTruth from '../assets/media/editor_ground_truth.jpg';
 import editorWorld from '../assets/media/editor_world.jpg';
 import editorAnimations from '../assets/media/editor_animations.jpg';
+
+const poster = await getImage({
+  src: posterSource,
+  width: 1280,
+  widths: [640, 960, 1280],
+  sizes: '100vw',
+  format: 'webp',
+  quality: 72,
+  loading: 'eager',
+  fetchpriority: 'high',
+});
 
 const demoGallery = [
   { src: demo1, alt: 'Ground Truth demo screenshot 1' },
@@ -94,12 +107,11 @@ const principles = [
 ---
 
 <BaseLayout title={site.title} description={site.description}>
+  <link slot="head" rel="preload" as="image" imagesrcset={poster.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />
   <section class="hero">
-    <div class="hero__video" aria-hidden="true">
-      <HeroVideo />
-    </div>
+    <HeroVideo poster={poster} />
     <div class="container">
-      <div class="hero__copy fade-up">
+      <div class="hero__copy">
         <h1 class="hero__title">Kolpa Engine</h1>
         <p class="hero__lede">
           Kolpa is a game engine for solo devs and small indie teams making 3D desktop games. Large
@@ -113,7 +125,7 @@ const principles = [
             href={site.docsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-secondary btn-lg"
+            class="btn btn-primary btn-lg"
           >
             Documentation
           </a>
@@ -195,7 +207,7 @@ const principles = [
     <div class="container">
       <div class="cta-row">
         <span class="soon soon--lg">Coming Soon</span>
-        <a href={site.discordUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+        <a href={site.discordUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
           Join the Community
         </a>
       </div>

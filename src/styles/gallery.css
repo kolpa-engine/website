@@ -52,7 +52,6 @@
 
 .gallery-modal::backdrop {
   background-color: rgb(0 0 0 / 0.92);
-  backdrop-filter: blur(8px);
 }
 
 .gallery-modal[open] {
@@ -92,21 +91,6 @@
   background-color: var(--color-bg);
 }
 
-.gallery-media.is-leaving {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  margin: auto;
-  pointer-events: none;
-  animation: none;
-}
-
-.gallery-media:not(.is-leaving) {
-  position: relative;
-  z-index: 1;
-  animation: gallery-media-in 240ms var(--ease-out);
-}
-
 .gallery-nav {
   position: absolute;
   top: 50%;
@@ -116,19 +100,18 @@
   height: var(--control-height);
   place-items: center;
   transform: translateY(-50%);
-  border: 1px solid rgb(255 255 255 / 0.14);
+  border: 1px solid var(--gray-500);
   border-radius: var(--radius-full);
-  background-color: rgb(0 0 0 / 0.62);
+  background-color: var(--color-bg);
   color: var(--color-text);
-  backdrop-filter: blur(8px);
   transition:
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out);
 }
 
 .gallery-nav:hover {
-  border-color: rgb(255 255 255 / 0.28);
-  background-color: rgb(0 0 0 / 0.8);
+  border-color: var(--gray-400);
+  background-color: var(--color-surface);
 }
 
 .gallery-nav--prev {
@@ -153,19 +136,18 @@
   width: var(--control-height);
   height: var(--control-height);
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 0.14);
+  border: 1px solid var(--gray-500);
   border-radius: var(--radius-full);
-  background-color: rgb(0 0 0 / 0.62);
+  background-color: var(--color-bg);
   color: var(--color-text);
-  backdrop-filter: blur(8px);
   transition:
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out);
 }
 
 .gallery-close:hover {
-  border-color: rgb(255 255 255 / 0.28);
-  background-color: rgb(0 0 0 / 0.8);
+  border-color: var(--gray-400);
+  background-color: var(--color-surface);
 }
 
 .gallery-close .icon {
@@ -174,16 +156,6 @@
 }
 
 @keyframes gallery-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes gallery-media-in {
   from {
     opacity: 0;
   }

@@ -7,7 +7,7 @@ import { resources, socials } from '../data/site';
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div id="footer-brand" class="footer-brand">
+      <div class="footer-brand">
         <Brand size="footer" variant="company" />
         <div class="footer-meta">
           <p>© Gabriel Aplok 2026 - present</p>
@@ -57,35 +57,3 @@ import { resources, socials } from '../data/site';
     </div>
   </div>
 </footer>
-
-<script>
-  const HEADER_HEIGHT = 64;
-
-  const headerLink = document.querySelector<HTMLElement>('[data-site-header] [data-brand-link]');
-  const footerBrand = document.getElementById('footer-brand');
-  if (headerLink && footerBrand) {
-    let hidden = false;
-    let scheduled = 0;
-    const update = () => {
-      scheduled = 0;
-      const box = footerBrand.getBoundingClientRect();
-      const next = box.top < HEADER_HEIGHT && box.bottom > 0;
-      if (next === hidden) return;
-      hidden = next;
-      headerLink.classList.toggle('is-hidden', next);
-      if (next) {
-        headerLink.setAttribute('tabindex', '-1');
-        headerLink.setAttribute('aria-hidden', 'true');
-      } else {
-        headerLink.removeAttribute('tabindex');
-        headerLink.removeAttribute('aria-hidden');
-      }
-    };
-    const schedule = () => {
-      if (!scheduled) scheduled = requestAnimationFrame(update);
-    };
-    document.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    update();
-  }
-</script>

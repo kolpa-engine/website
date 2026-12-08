@@ -1,19 +1,57 @@
 ---
-import posterSource from '../assets/media/website_poster.jpg';
-import { getImage } from 'astro:assets';
+import type { GetImageResult } from 'astro';
 
-const poster = await getImage({ src: posterSource, width: 1280, format: 'webp', quality: 72 });
+const { poster } = Astro.props as { poster: GetImageResult };
 ---
 
-<video
-  poster={poster.src}
-  autoplay
-  muted
-  loop
-  playsinline
-  preload="metadata"
-  aria-label="Kolpa Engine showcase footage"
->
-  <source media="(max-width: 767.98px)" src="/media/website_hero_720.mp4" type="video/mp4" />
-  <source src="/media/website_hero.mp4" type="video/mp4" />
-</video>
+<div class="hero__video" aria-hidden="true">
+  <img src={poster.src} srcset={poster.srcSet.attribute} {...poster.attributes} alt="" />
+  <video hidden muted loop playsinline preload="none" data-hero-video></video>
+</div>
+<div class="hero__play">
+  <button type="button" class="btn btn-secondary" data-hero-play hidden>Play showcase</button>
+  <p class="hero__status" role="status" hidden data-hero-status></p>
+</div>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const button = document.querySelector<HTMLButtonElement>('[data-hero-play]');
+  const status = document.querySelector<HTMLElement>('[data-hero-status]');
+
+  if (video && button && status) {
+    button.hidden = false;
+    video.addEventListener('playing', () => {
+      video.hidden = false;
+      video.previousElementSibling?.setAttribute('hidden', '');
+      button.textContent = 'Pause showcase';
+    });
+    video.addEventListener('pause', () => {
+      button.textContent = 'Play showcase';
+    });
+    button.addEventListener('click', async () => {
+      if (!video.paused) {
+        video.pause();
+        return;
+      }
+
+      status.hidden = true;
+      if (!video.src) {
+        video.src = matchMedia('(max-width: 767px)').matches
+          ? '/media/website_hero_720.mp4'
+          : '/media/website_hero.mp4';
+      }
+      try {
+        await video.play();
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        video.removeAttribute('src');
+        video.load();
+        video.hidden = true;
+        video.previousElementSibling?.removeAttribute('hidden');
+        status.textContent = 'The showcase could not play. Try again.';
+        status.hidden = false;
+        button.textContent = 'Play showcase';
+      }
+    });
+  }
+</script>

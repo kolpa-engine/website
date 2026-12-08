@@ -9,9 +9,9 @@ export const site = {
     'Kolpa is a 3D game engine for solo developers and small indie teams making desktop games with large streaming worlds.',
   themeColor: '#000000',
   ogImage: '/og.jpg?v=2',
-  docsUrl: 'https://docs.firewaveinteractive.com/kolpa-engine/#/',
-  docsFeaturesUrl: 'https://docs.firewaveinteractive.com/kolpa-engine/#/getting_started/features',
-  docsFaqUrl: 'https://docs.firewaveinteractive.com/kolpa-engine/#/getting_started/faq',
+  docsUrl: 'https://kolpa.docs.trenbankai.dev/',
+  docsFeaturesUrl: 'https://kolpa.docs.trenbankai.dev/getting_started/features/',
+  docsFaqUrl: 'https://kolpa.docs.trenbankai.dev/getting_started/faq/',
   discordUrl: 'https://discord.gg/PppEgBdss4',
   email: 'contact@firewaveinteractive.com',
 } as const;
