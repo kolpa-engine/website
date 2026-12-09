@@ -11,12 +11,23 @@ interface Props {
   title: string;
   description: string;
   type?: 'website' | 'article';
+  image?: string;
+  imageAlt?: string;
+  jsonData?: Record<string, unknown>;
+  imageWidth?: number;
+  imageHeight?: number;
 }
 
-const { title, description, type = 'website' } = Astro.props;
+const { title, description, type = 'website', image, imageAlt = 'Kolpa Engine showcase', jsonData, imageWidth = 1200, imageHeight = 630 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(site.ogImage, site.url);
-const jsonLd = JSON.stringify(structuredData);
+const ogImage = new URL(image ?? site.ogImage, site.url);
+const graph = structuredData['@graph'].filter(node => Astro.url.pathname === '/' || node['@type'] !== 'SoftwareApplication');
+const pageData = jsonData ?? {
+  '@type': Astro.url.pathname === '/about/' ? 'AboutPage' : 'WebPage',
+  '@id': canonical.href, url: canonical.href, name: title, description,
+  isPartOf: { '@id': site.url + '/#website' }, inLanguage: 'en',
+};
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...graph, pageData] }).replace(/</g, '\u003c');
 const jsonLdHash = `sha256-${createHash('sha256').update(jsonLd).digest('base64')}` as CspHash;
 Astro.csp?.insertScriptHash(jsonLdHash);
 ---
@@ -31,17 +42,23 @@ Astro.csp?.insertScriptHash(jsonLdHash);
     <meta name="theme-color" content={site.themeColor} />
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
+    <link rel="alternate" type="application/rss+xml" title="Kolpa Engine Blog" href="/rss.xml" />
     <link rel="canonical" href={canonical} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kolpa Engine showcase" />
+
+
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Kolpa Engine showcase" />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <link rel="icon" type="image/png" href="/kolpa-engine.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={title} />

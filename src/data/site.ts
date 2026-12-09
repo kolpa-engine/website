@@ -19,6 +19,7 @@ export const site = {
 export const navItems = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
+  { label: 'Blog', href: '/blog/' },
 ] as const;
 
 export const resources = [

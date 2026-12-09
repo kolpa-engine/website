@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { getPosts, formatDate } from '../../data/blog';
+import '../../styles/blog.css';
+const posts = await getPosts();
+---
+<BaseLayout title="Blog | Kolpa Engine" description="Devlogs, development notes, and updates from the creator of Kolpa Engine.">
+  <section class="container blog-shell">
+    <header class="blog-heading"><div><p class="blog-eyebrow">Kolpa Engine</p><h1>Blog</h1><p>Devlogs, development notes, and updates.</p></div><a class="btn btn-secondary" href="/rss.xml">Subscribe via RSS</a></header>
+    <div class="post-list">
+      {posts.map(({id, data}) => <article class:list={["post-preview", { "post-preview--text": !data.banner }]}>
+        {data.banner && <a class="post-cover" href={`/blog/${id}/`} tabindex="-1" aria-hidden="true">{data.banner && <Image src={data.banner} alt="" widths={[480,768,1200]} sizes="(max-width: 767px) 100vw, 50vw" loading="lazy" />}</a>}
+        <div class="post-summary"><p class="blog-meta">{data.category} <span aria-hidden="true">/</span> <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time></p><h2><a href={`/blog/${id}/`}>{data.title}</a></h2><p>{data.description}</p><a class="post-read" href={`/blog/${id}/`}>Read post <span aria-hidden="true">→</span><span class="sr-only">: {data.title}</span></a></div>
+      </article>)}
+    </div>
+  </section>
+</BaseLayout>
+

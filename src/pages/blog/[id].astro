@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, formatDate } from '../../data/blog';
+import { site } from '../../data/site';
+import '../../styles/blog.css';
+export async function getStaticPaths() { return (await getPosts()).map(post => ({params:{id:post.id},props:{post}})); }
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const article = {'@context':'https://schema.org','@type':'BlogPosting',inLanguage:'en',articleSection:data.category,headline:data.title,description:data.description,datePublished:data.date.toISOString(),dateModified:(data.updated ?? data.date).toISOString(),author:{'@type':'Person',name:data.author},mainEntityOfPage:new URL(Astro.url.pathname,site.url).href,image:new URL(data.banner?.src ?? site.ogImage,site.url).href,publisher:{'@id':`${site.url}/#organization`}};
+---
+<BaseLayout title={`${data.title} | Kolpa Engine`} description={data.description} type="article" image={data.banner?.src} imageAlt={data.bannerAlt} imageWidth={data.banner?.width} imageHeight={data.banner?.height} jsonData={article}>
+  <Fragment slot="head"><meta property="article:author" content={data.author} /><meta property="article:section" content={data.category} /><meta property="article:published_time" content={data.date.toISOString()} /><meta property="article:modified_time" content={(data.updated ?? data.date).toISOString()} /></Fragment>
+  <article class="container blog-shell">
+    <header class="post-heading"><a class="post-back" href="/blog/">← All posts</a><p class="blog-meta">{data.category} / <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time></p><h1>{data.title}</h1><p class="post-description">{data.description}</p><p class="blog-meta">By {data.author}</p>{data.updated && <p class="blog-meta">Updated <time datetime={data.updated.toISOString()}>{formatDate(data.updated)}</time></p>}</header>
+    {data.banner && <Image class="post-banner" src={data.banner} alt={data.bannerAlt!} widths={[480,768,1200,1600]} sizes="(max-width: 1280px) 100vw, 1216px" loading="eager" fetchpriority="high" />}
+    <div class="post-body"><Content /></div>
+    <footer class="post-footer"><a class="btn btn-secondary" href="/blog/">All posts</a><a class="btn btn-secondary" href="/rss.xml">Subscribe via RSS</a></footer>
+  </article>
+</BaseLayout>
