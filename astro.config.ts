@@ -1,8 +1,9 @@
+import domains from './domains.json';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://firewaveinteractive.com',
+  site: domains.website,
   integrations: [sitemap()],
   markdown: {
     syntaxHighlight: false,

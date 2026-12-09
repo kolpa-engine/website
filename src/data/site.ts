@@ -1,17 +1,18 @@
+import domains from '../../domains.json';
 import type { IconName } from './icons';
 
 export const site = {
   name: 'Kolpa Engine',
   company: 'FireWave Interactive',
-  url: 'https://firewaveinteractive.com',
+  url: domains.website,
   title: 'Kolpa Engine - 3D game engine for solo devs and small indie teams',
   description:
     'Kolpa is a 3D game engine for solo developers and small indie teams making desktop games with large streaming worlds.',
   themeColor: '#000000',
   ogImage: '/og.jpg?v=2',
-  docsUrl: 'https://kolpa.docs.trenbankai.dev/',
-  docsFeaturesUrl: 'https://kolpa.docs.trenbankai.dev/getting_started/features/',
-  docsFaqUrl: 'https://kolpa.docs.trenbankai.dev/getting_started/faq/',
+  docsUrl: new URL('/', domains.docs).href,
+  docsFeaturesUrl: new URL('/getting_started/features/', domains.docs).href,
+  docsFaqUrl: new URL('/getting_started/faq/', domains.docs).href,
   discordUrl: 'https://discord.gg/PppEgBdss4',
   email: 'contact@firewaveinteractive.com',
 } as const;

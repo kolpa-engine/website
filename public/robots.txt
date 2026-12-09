@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://firewaveinteractive.com/sitemap-index.xml
